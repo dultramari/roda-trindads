@@ -5,7 +5,7 @@ service cloud.firestore {
     // Troque pelos e-mails que podem abrir o painel (o dono da Trindad's e você).
     function isOwner() {
       return request.auth != null
-        && request.auth.token.email in ['EMAIL_DO_DONO@gmail.com', 'SEU_EMAIL@gmail.com'];
+        && request.auth.token.email in ['comercial@trindadscoffee.br', 'd.ultramari.b@gmail.com'];
     }
 
     // Cada participação usa o WhatsApp (só números) como identificador:

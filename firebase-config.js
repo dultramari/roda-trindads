@@ -1,10 +1,8 @@
-/* Cole aqui a configuração do seu projeto Firebase
-   (Console do Firebase → Configurações do projeto → Seus apps → SDK → Config). */
 export const FIREBASE_CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyA7R8ZA30z1jkZGevbZlbuI0cHZFjPQ7bM",
+  authDomain: "roda-trindads.firebaseapp.com",
+  projectId: "roda-trindads",
+  storageBucket: "roda-trindads.firebasestorage.app",
+  messagingSenderId: "1092541581115",
+  appId: "1:1092541581115:web:94b633dc192292d47c191e"
 };
