@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel Roda de Sabores</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/*
+VOICE: painel do dono da cafeteria; claro, calmo, números primeiro.
+IDEA: o caderno de balcão da Trindad's, organizado: quem veio, o que gostou, o que ganhou.
+PICTURE: a roda de perfis em barras coloridas e a lista de clientes com WhatsApp.
+COLOUR and TYPE: creme, verde Trindad's e dourado; Cormorant nos títulos, Montserrat no resto.
+LAYOUT: coluna de até 760px; números, abas e conteúdo; funciona no celular do dono.
+*/
+:root{--cream:#F3EFE5;--paper:#FAF8F2;--green:#263F35;--gold:#B99A62;--brown:#765039;--ink:#22302A;--muted:#6F6A5E;--line:rgba(118,80,57,.18);--ok:#2F6B4A;--bad:#9A4A4C;
+  --display:"Cormorant Garamond",Georgia,serif;--body:Montserrat,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--display);color:var(--green);margin:0;line-height:1.1}
+.muted{color:var(--muted)}
+.btn{min-height:46px;border-radius:12px;border:0;background:var(--green);color:var(--paper);padding:0 18px;font-weight:600;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn:disabled{opacity:.5}
+.field{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted)}
+.field input,.field select{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-size:16px;color:var(--ink)}
+/* login */
+.login{min-height:80vh;display:grid;place-items:center}
+.login form{width:100%;max-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;gap:14px}
+.login h1{font-size:2.2rem}
+.err{color:var(--bad);font-size:.85rem;margin:0;min-height:1.2em}
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.top small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.top h1{font-size:2rem}
+.top .live{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:4px}
+.top .live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.out{background:none;border:1px solid var(--line);border-radius:99px;min-height:38px;padding:0 14px;font-size:.82rem}
+.demo{background:#FFF5DC;border:1px solid #E8D39C;border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--display);font-size:2rem;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:.85rem;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--green);color:var(--paper);border-color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h3{font-size:1.35rem;margin-bottom:4px}
+.card .sub{font-size:.8rem;color:var(--muted);margin:0 0 12px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:.85rem}
+.bar .tr{height:12px;border-radius:6px;background:#EDE6D6;overflow:hidden}
+.bar .fl{display:block;height:100%;border-radius:6px;background:var(--green)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.bar small{color:var(--muted);font-weight:400}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 5.6em}.bar .tr{grid-column:1/-1;grid-row:2}}
+.days{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:8px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.days i{display:block;width:100%;max-width:26px;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
+.days span{font-size:.62rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.days em{font-style:normal;font-size:.68rem;font-weight:600;color:var(--green)}
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:.8rem}
+.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.pc>button{width:100%;background:none;border:0;text-align:left;padding:14px 16px;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pc .dot{width:12px;height:12px;border-radius:50%}
+.pc .nm{font-weight:600;display:block}
+.pc .mt{font-size:.78rem;color:var(--muted)}
+.pill{font-size:.72rem;padding:4px 9px;border-radius:99px;white-space:nowrap;font-weight:600}
+.st-ok{background:#E2EFE6;color:var(--ok)}.st-no{background:#F4E4E2;color:var(--bad)}.st-wait{background:#EFEADF;color:var(--brown)}.st-prize{background:#F6ECD6;color:#8A6A2E}
+.pd{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding-top:12px}
+.grid dt{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.grid dd{margin:2px 0 0;font-size:.88rem}
+.grid a{color:var(--green);font-weight:600}
+.ans{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ans li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;font-size:.84rem}
+.ans b{color:var(--gold);font-weight:600}
+.prize{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F6ECD6;border-radius:12px;padding:10px 12px;font-size:.85rem}
+.prize code{font-weight:700;letter-spacing:.05em}
+.mini{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 12px;font-size:.8rem;font-weight:600}
+.del{background:none;border:0;color:var(--bad);font-size:.8rem;padding:6px 0;align-self:flex-start}
+.gab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:480px){.gab{grid-template-columns:1fr}}
+.winner{background:var(--green);color:var(--paper);border-radius:16px;padding:18px;text-align:center;margin:12px 0}
+.winner small{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+.winner b{display:block;font-family:var(--display);font-size:2rem;line-height:1.1;margin:6px 0}
+.hist{display:flex;flex-direction:column;gap:6px;font-size:.85rem}
+.hist div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:.88rem;z-index:20;max-width:90vw}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="login" id="vLogin" hidden>
+    <form id="loginForm" novalidate>
+      <small style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600">Trindad's Coffee</small>
+      <h1>Painel da<br>Roda de Sabores</h1>
+      <p class="muted" style="margin:0;font-size:.9rem">Entre com o e-mail e a senha do dono.</p>
+      <label class="field" for="lEmail">E-mail<input id="lEmail" type="email" autocomplete="username" required></label>
+      <label class="field" for="lPass">Senha<input id="lPass" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <section id="vApp" hidden>
+    <header class="top">
+      <div><small>Trindad's Coffee</small><h1>Roda de Sabores</h1><span class="live"><i></i><span id="liveTxt">Atualiza sozinho</span></span></div>
+      <button class="out" id="logout" type="button">Sair</button>
+    </header>
+    <div class="demo" id="demoNote" hidden>Modo demonstração: estes são clientes de exemplo. Com o Firebase ligado, aparecem as participações reais.</div>
+    <div class="kpis" id="kpis"></div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <main id="body"></main>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+{
+/* ===== Dados da Roda (iguais aos do quiz) ===== */
+const KEYS = ['A','B','C','D','E','F'];
+const PROFILES = {
+  A:{nome:'O Acolhedor', curto:'Acolhedor', cafe:'Café Joaquim', cor:'#B99A62'},
+  B:{nome:'O Explorador', curto:'Explorador', cafe:"Al'Café", cor:'#A65A43'},
+  C:{nome:'O Intenso', curto:'Intenso', cafe:'A Sentinela', cor:'#5A3A2B'},
+  D:{nome:'O Inventivo', curto:'Inventivo', cafe:'O Hierofante', cor:'#C98F2E'},
+  E:{nome:'O Essencial', curto:'Essencial', cafe:'Café Tradicional', cor:'#263F35'},
+  F:{nome:'O Sensorial', curto:'Sensorial', cafe:'Guanabara Café', cor:'#6B3E5E'}
+};
+const QUESTIONS = [
+  {t:"Como conheceu a Trindad's", o:['Mora ou trabalha perto','Passou em frente','Instagram e redes sociais','Indicação de alguém','Já era cliente']},
+  {t:'O que mais valoriza', o:['Café de qualidade','Ambiente aconchegante','Conversar e encontrar pessoas','Trabalhar ou estudar','Novidades e experiências','Bons acompanhamentos']},
+  {t:'Família de sabores', o:['Chocolate ao leite, caramelo, mel','Frutas vermelhas, amora, uva','Cacau, chocolate intenso, coco','Frutas tropicais, maracujá','Adocicados, florais, delicados','Marcantes, com personalidade'], map:['A','F','C','D','B','E']},
+  {t:'Café na boca', o:['Doçura de sobremesa','Frutado, que surpreende','Corpo marcante, cacau','Vibrante, acidez e frescor','Delicado, aromático, complexo','Intenso, sabor persistente'], map:['A','B','C','D','F','E']},
+  {t:'Sobremesa', o:['Brigadeiro','Torta de frutas vermelhas','Brownie com coco tostado','Torta de maracujá','Doce de leite com mel','Chocolate amargo'], map:['A','F','C','D','B','E']},
+  {t:'Experiência', o:['Aconchego e familiaridade','Doçura e elegância','Intensidade e personalidade','Surpresa e descoberta','Aromas e sofisticação','Sabor marcante, na memória'], map:['A','B','C','D','F','E']}
+];
+const PRIZES = ['Espresso','Croissant tradicional','10% OFF','20% OFF','Surpresa especial'];
+const CUPS = ['1','2','3','4','5','6'];
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtPhone = d => d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : d;
+const ts = p => p.criadoEmMs || (p.criadoEm && p.criadoEm.toMillis ? p.criadoEm.toMillis() : p.criadoEm) || 0;
+const fmtDate = t => { const d = new Date(t); return d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}); };
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2400); }
+function rnd(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+
+/* ===== Estado ===== */
+let LIST = [], GAB = {}, SORTEIOS = [], tab = 'geral', q = '', filt = 'todos', open = null, lastWinner = null, api = null;
+
+/* ===== Backend: Firebase ou demonstração ===== */
+async function boot(){
+  let cfg = null;
+  try { cfg = (await import('./firebase-config.js')).FIREBASE_CONFIG; } catch(e){}
+  const demo = new URLSearchParams(location.search).has('demo') || !cfg || String(cfg.apiKey || '').startsWith('COLE');
+  if (demo) return startDemo();
+  const V = '10.12.2';
+  try {
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const app = initializeApp(cfg), auth = A.getAuth(app), db = F.getFirestore(app);
+    let unsub = [];
+    api = {
+      login: (e, p) => A.signInWithEmailAndPassword(auth, e, p),
+      logout: () => A.signOut(auth),
+      update: (id, f) => F.updateDoc(F.doc(db, 'participantes', id), f),
+      remove: id => F.deleteDoc(F.doc(db, 'participantes', id)),
+      saveGab: g => F.setDoc(F.doc(db, 'config', 'gabarito'), g),
+      addSorteio: s => F.addDoc(F.collection(db, 'sorteios'), s)
+    };
+    A.onAuthStateChanged(auth, u => {
+      unsub.forEach(f => f()); unsub = [];
+      if (!u || u.isAnonymous){ showLogin(); return; }
+      showApp();
+      unsub.push(F.onSnapshot(F.query(F.collection(db, 'participantes'), F.orderBy('criadoEm', 'desc')), s => { LIST = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); },
+        e => { $('#body').innerHTML = `<div class="card empty">Sem permissão para ver as respostas. Confira se este e-mail está nas regras do Firestore.<br><small>${esc(e.code)}</small></div>`; }));
+      unsub.push(F.onSnapshot(F.doc(db, 'config', 'gabarito'), s => { GAB = s.exists() ? s.data() : {}; if (tab === 'gabarito') render(); }));
+      unsub.push(F.onSnapshot(F.query(F.collection(db, 'sorteios'), F.orderBy('em', 'desc')), s => { SORTEIOS = s.docs.map(d => d.data()); if (tab === 'sorteio') render(); }, () => {}));
+    });
+  } catch (e){
+    console.error(e); document.body.innerHTML = '<p style="padding:24px">Não foi possível carregar o Firebase. Confira a internet e o arquivo firebase-config.js.</p>';
+  }
+}
+function startDemo(){
+  $('#demoNote').hidden = false; $('#liveTxt').textContent = 'Dados de exemplo';
+  const nomes = ['Mariana Costa','Rafael Lima','Juliana Alves','Pedro Santos','Camila Rocha','Lucas Pereira','Beatriz Nunes','Gabriel Souza','Larissa Melo','Thiago Ramos','Fernanda Dias','Bruno Carvalho','Aline Martins','Diego Freitas'];
+  const now = Date.now(); GAB = {'1':'C','2':'F','3':'A','4':'E','5':'B','6':'D'};
+  LIST = nomes.map((n, i) => {
+    const r = [rnd(5), rnd(6), rnd(6), rnd(6), rnd(6), rnd(6)];
+    const ks = QUESTIONS.map((qq, j) => qq.map ? qq.map[r[j]] : null), pts = {}; KEYS.forEach(k => pts[k] = 0); ks.forEach(k => k && pts[k]++);
+    const max = Math.max(...Object.values(pts)), tied = KEYS.filter(k => pts[k] === max);
+    const perfil = tied.length > 1 ? [5,3,4,2].map(j => ks[j]).find(k => tied.includes(k)) : tied[0];
+    const fez = i % 4 !== 3, xic = fez ? CUPS[rnd(6)] : null, ac = fez ? (i % 3 === 0 ? true : GAB[xic] === perfil) : null;
+    const pr = ac ? PRIZES[rnd(5)] : null;
+    return { id: '119' + String(80000000 + i * 731).slice(0, 8), nome: n, fone: '119' + String(80000000 + i * 731).slice(0, 8), criadoEmMs: now - (i * 9 + rnd(8)) * 3600e3, respostas: r,
+      origem: QUESTIONS[0].o[r[0]], valoriza: QUESTIONS[1].o[r[1]], pontos: pts, perfil, desempate: tied.length > 1, xicara: xic, acertou: ac, premio: pr, voucher: pr ? 'TRD-' + (1000 + i * 37) : null, resgatado: pr && i % 2 ? now - i * 3600e3 : null };
+  });
+  api = {
+    login: async () => {}, logout: async () => location.reload(),
+    update: async (id, f) => { Object.assign(LIST.find(p => p.id === id), f); render(); },
+    remove: async id => { LIST = LIST.filter(p => p.id !== id); render(); },
+    saveGab: async g => { GAB = g; },
+    addSorteio: async s => { SORTEIOS.unshift(s); }
+  };
+  showApp(); render();
+}
+function showLogin(){ $('#vLogin').hidden = false; $('#vApp').hidden = true; }
+function showApp(){ $('#vLogin').hidden = true; $('#vApp').hidden = false; }
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const err = $('#lErr'); err.textContent = '';
+  try { await api.login($('#lEmail').value.trim(), $('#lPass').value); }
+  catch (x){ err.textContent = 'E-mail ou senha incorretos.'; }
+});
+$('#logout').addEventListener('click', () => api.logout());
+
+/* ===== Telas ===== */
+function status(p){
+  if (p.premio && !p.resgatado) return ['Prêmio a resgatar', 'st-prize'];
+  if (p.acertou === true) return ['Acertou o café', 'st-ok'];
+  if (p.acertou === false) return ['Não acertou', 'st-no'];
+  return ['Só fez o quiz', 'st-wait'];
+}
+function bars(rows, total, color){
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="bars">${rows.map(([l, n, c]) => `<div class="bar"><span>${esc(l)}</span><span class="tr"><span class="fl" style="width:${n / max * 100}%;background:${c || color || 'var(--green)'}"></span></span><b>${n}<small> · ${total ? Math.round(n / total * 100) : 0}%</small></b></div>`).join('')}</div>`;
+}
+function render(){
+  const all = LIST, done = all.filter(p => p.perfil), des = done.filter(p => p.xicara), ac = des.filter(p => p.acertou);
+  const hoje = all.filter(p => dayKey(ts(p)) === dayKey(Date.now())).length;
+  const aRes = all.filter(p => p.premio && !p.resgatado).length;
+  $('#kpis').innerHTML = [[all.length, 'participantes'], [hoje, 'hoje'], [(des.length ? Math.round(ac.length / des.length * 100) : 0) + '%', 'acertaram o café'], [aRes, 'prêmios a resgatar']]
+    .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  const tabs = [['geral', 'Visão geral'], ['lista', `Participantes (${all.length})`], ['gabarito', 'Degustação'], ['sorteio', 'Sorteio']];
+  $('#tabs').innerHTML = tabs.map(([k, l]) => `<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('');
+  let h = '';
+  if (tab === 'geral'){
+    if (!all.length){ h = `<div class="card empty"><h3>Nenhuma participação ainda</h3><p>Assim que um cliente responder a Roda de Sabores, ele aparece aqui na hora.</p></div>`; }
+    else {
+      const prof = KEYS.map(k => [PROFILES[k].nome + ' · ' + PROFILES[k].cafe, done.filter(p => p.perfil === k).length, PROFILES[k].cor]).sort((a, b) => b[1] - a[1]);
+      const org = QUESTIONS[0].o.map((o, i) => [o, all.filter(p => p.respostas && p.respostas[0] === i).length]).sort((a, b) => b[1] - a[1]);
+      const val = QUESTIONS[1].o.map((o, i) => [o, all.filter(p => p.respostas && p.respostas[1] === i).length]).sort((a, b) => b[1] - a[1]);
+      const days = []; for (let i = 13; i >= 0; i--){ const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - i); days.push(d); }
+      const cnt = days.map(d => all.filter(p => dayKey(ts(p)) === dayKey(d)).length), mx = Math.max(1, ...cnt);
+      h = `<div class="card"><h3>Perfis de paladar</h3><p class="sub">Qual café cada cliente combina mais. Use para saber o que deixar sempre pronto.</p>${bars(prof, done.length)}</div>
+        <div class="card"><h3>Como conheceram a Trindad's</h3><p class="sub">De onde vêm os clientes. Bom para medir o Instagram e as indicações.</p>${bars(org, all.length, 'var(--gold)')}</div>
+        <div class="card"><h3>O que mais valorizam</h3><p class="sub">O que o cliente procura numa cafeteria.</p>${bars(val, all.length, 'var(--brown)')}</div>
+        <div class="card"><h3>Participações por dia</h3><p class="sub">Últimos 14 dias.</p><div class="days">${days.map((d, i) => `<div><em>${cnt[i] || ''}</em><i style="height:${cnt[i] / mx * 80}%"></i><span>${d.getDate()}/${d.getMonth() + 1}</span></div>`).join('')}</div></div>`;
+    }
+  }
+  if (tab === 'lista'){
+    const qq = q.trim().toLowerCase(), dig = qq.replace(/\D/g, '');
+    let list = all.filter(p => !qq || p.nome.toLowerCase().includes(qq) || (dig && p.fone.includes(dig)));
+    if (filt === 'premio') list = list.filter(p => p.premio && !p.resgatado);
+    if (filt === 'acertou') list = list.filter(p => p.acertou === true);
+    if (filt === 'quiz') list = list.filter(p => !p.xicara);
+    if (KEYS.includes(filt)) list = list.filter(p => p.perfil === filt);
+    const chips = [['todos', 'Todos'], ['premio', 'Prêmio a resgatar'], ['acertou', 'Acertaram'], ['quiz', 'Só o quiz'], ...KEYS.map(k => [k, PROFILES[k].curto])];
+    h = `<div class="tools"><label class="field" for="q">Buscar por nome ou WhatsApp<input id="q" value="${esc(q)}" placeholder="Ex.: Mariana ou 98765"></label>
+      <div class="chips">${chips.map(([k, l]) => `<button type="button" data-filt="${k}" aria-pressed="${filt === k}">${l}</button>`).join('')}</div></div>
+      ${list.length ? list.map(card).join('') : `<div class="card empty">Ninguém encontrado com esse filtro.</div>`}
+      ${all.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" type="button" id="csv">Baixar planilha (Excel)</button><button class="btn ghost" type="button" id="csvCopy">Copiar planilha</button></div>` : ''}`;
+  }
+  if (tab === 'gabarito'){
+    h = `<div class="card"><h3>Gabarito da degustação</h3><p class="sub">Qual café está em cada xícara numerada. Os clientes nunca veem esta tela. Troque sempre que mudar a ordem das xícaras.</p>
+      <div class="gab">${CUPS.map(n => `<label class="field" for="g${n}">Xícara ${n}<select id="g${n}">${KEYS.map(k => `<option value="${k}" ${GAB[n] === k ? 'selected' : ''}>${PROFILES[k].cafe} · ${PROFILES[k].curto}</option>`).join('')}</select></label>`).join('')}</div>
+      <p class="err" id="gErr"></p><button class="btn" type="button" id="gSave">Salvar gabarito</button></div>`;
+  }
+  if (tab === 'sorteio'){
+    h = `<div class="card"><h3>Cesta Especial</h3><p class="sub">1 pacote de café Trindad's e 1 caneca tradicional personalizada. Concorrem todos que concluíram o quiz: <b style="color:var(--green)">${done.length} participante(s)</b>.</p>
+      <div id="drawBox">${lastWinner ? `<div class="winner"><small>Ganhador(a)</small><b>${esc(lastWinner.nome)}</b><a href="https://wa.me/55${lastWinner.fone}" target="_blank" rel="noopener" style="color:var(--paper)">${fmtPhone(lastWinner.fone)}</a></div>` : ''}</div>
+      <button class="btn gold" type="button" id="draw" ${done.length ? '' : 'disabled'}>Sortear a cesta</button></div>
+      ${SORTEIOS.length ? `<div class="card"><h3>Histórico</h3><div class="hist">${SORTEIOS.map(s => `<div><span>${fmtDate(s.em)}</span><b>${esc(s.nome)}</b></div>`).join('')}</div></div>` : ''}`;
+  }
+  $('#body').innerHTML = h;
+  bind();
+}
+function card(p){
+  const [st, cls] = status(p), P = PROFILES[p.perfil] || {nome:'—', cafe:'—', cor:'#ccc'};
+  const isOpen = open === p.id;
+  return `<article class="pc"><button type="button" data-open="${p.id}" aria-expanded="${isOpen}"><span class="dot" style="background:${P.cor}"></span>
+      <span><span class="nm">${esc(p.nome)}</span><span class="mt">${fmtDate(ts(p))} · ${esc(P.nome)}</span></span><span class="pill ${cls}">${st}</span></button>
+    ${isOpen ? `<div class="pd">
+      <dl class="grid" style="margin:0">
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/55${esc(p.fone)}" target="_blank" rel="noopener">${fmtPhone(p.fone)}</a></dd></div>
+        <div><dt>Café do perfil</dt><dd>${esc(P.cafe)}${p.desempate ? ' <small class="muted">(desempate)</small>' : ''}</dd></div>
+        <div><dt>Xícara escolhida</dt><dd>${p.xicara ? `Nº ${esc(p.xicara)} · ${esc((PROFILES[GAB[p.xicara]] || {}).cafe || '')}` : 'Não fez a degustação'}</dd></div>
+        <div><dt>Pontos</dt><dd>${p.pontos ? KEYS.filter(k => p.pontos[k]).map(k => `${PROFILES[k].curto} ${p.pontos[k]}`).join(' · ') : '—'}</dd></div>
+      </dl>
+      <ol class="ans">${(p.respostas || []).map((o, i) => `<li><b>P${i + 1}</b><span><span class="muted">${QUESTIONS[i].t}:</span> ${esc(QUESTIONS[i].o[o] || '')}</span></li>`).join('')}</ol>
+      ${p.premio ? `<div class="prize"><span>Prêmio: <b>${esc(p.premio)}</b><br>Código <code>${esc(p.voucher)}</code>${p.resgatado ? `<br><small>Resgatado em ${fmtDate(p.resgatado)}</small>` : ''}</span><button class="mini" type="button" data-redeem="${p.id}">${p.resgatado ? 'Desfazer' : 'Marcar resgatado'}</button></div>` : ''}
+      <button class="del" type="button" data-del="${p.id}">Excluir participação</button>
+    </div>` : ''}</article>`;
+}
+function csvText(){
+  const head = ['nome','whatsapp','data','como_conheceu','o_que_valoriza','p3_sabores','p4_na_boca','p5_sobremesa','p6_experiencia','perfil','cafe','xicara','acertou','premio','codigo','resgatado_em'];
+  const rows = LIST.map(p => [p.nome, fmtPhone(p.fone), new Date(ts(p)).toLocaleString('pt-BR'), ...[0,1,2,3,4,5].map(i => QUESTIONS[i].o[(p.respostas || [])[i]] || ''),
+    (PROFILES[p.perfil] || {}).nome || '', (PROFILES[p.perfil] || {}).cafe || '', p.xicara || '', p.acertou == null ? '' : (p.acertou ? 'sim' : 'não'), p.premio || '', p.voucher || '', p.resgatado ? new Date(p.resgatado).toLocaleString('pt-BR') : '']);
+  return [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+}
+function bind(){
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+  document.querySelectorAll('[data-filt]').forEach(b => b.onclick = () => { filt = b.dataset.filt; render(); });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { open = open === b.dataset.open ? null : b.dataset.open; render(); });
+  const qi = $('#q'); if (qi) qi.oninput = () => { q = qi.value; const pos = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+  document.querySelectorAll('[data-redeem]').forEach(b => b.onclick = async () => { const p = LIST.find(x => x.id === b.dataset.redeem);
+    try { await api.update(p.id, { resgatado: p.resgatado ? null : Date.now() }); toast(p.resgatado ? 'Resgate desfeito' : 'Prêmio marcado como resgatado'); } catch(e){ toast('Não foi possível salvar. Tente de novo.'); } });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (b.dataset.sure){ try { await api.remove(b.dataset.del); open = null; toast('Participação excluída'); } catch(e){ toast('Não foi possível excluir.'); } }
+    else { b.dataset.sure = 1; b.textContent = 'Toque de novo para confirmar a exclusão'; } });
+  const gs = $('#gSave'); if (gs) gs.onclick = async () => { const g = {}; CUPS.forEach(n => g[n] = $('#g' + n).value);
+    if (new Set(Object.values(g)).size < CUPS.length){ $('#gErr').textContent = 'Cada café precisa estar em uma única xícara.'; return; }
+    $('#gErr').textContent = ''; try { await api.saveGab(g); GAB = g; toast('Gabarito salvo'); } catch(e){ $('#gErr').textContent = 'Não foi possível salvar. Confira a internet.'; } };
+  const dr = $('#draw'); if (dr) dr.onclick = () => { const el = LIST.filter(p => p.perfil); if (!el.length) return; dr.disabled = true; let n = 0;
+    const it = setInterval(() => { const x = el[rnd(el.length)]; $('#drawBox').innerHTML = `<div class="winner"><small>Sorteando…</small><b>${esc(x.nome)}</b></div>`;
+      if (++n > 18){ clearInterval(it); const w = el[rnd(el.length)]; lastWinner = w; api.addSorteio({ em: Date.now(), id: w.id, nome: w.nome }).catch(() => {}); SORTEIOS = [{ em: Date.now(), nome: w.nome }, ...SORTEIOS.filter(s => s.em < Date.now() - 1000)]; render(); } }, 90); };
+  const cv = $('#csv'); if (cv) cv.onclick = () => { const blob = new Blob(['﻿' + csvText()], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'roda-de-sabores.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+  const cc = $('#csvCopy'); if (cc) cc.onclick = async () => { try { await navigator.clipboard.writeText(csvText()); toast('Planilha copiada. Cole no Excel ou no Google Planilhas.'); } catch(e){ toast('Não foi possível copiar neste aparelho.'); } };
+}
+boot();
+}
+</script>
+</body>
+</html>
