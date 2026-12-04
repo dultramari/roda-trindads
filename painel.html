@@ -48,7 +48,7 @@ h1,h2,h3{font-family:var(--display);color:var(--green);margin:0;line-height:1.1}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-family:var(--display);font-size:2rem;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+.kpi b{display:block;font-family:var(--display);font-size:2rem;color:var(--green);line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .kpi span{font-size:.75rem;color:var(--muted)}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
 .tabs::-webkit-scrollbar{display:none}
@@ -61,13 +61,13 @@ h1,h2,h3{font-family:var(--display);color:var(--green);margin:0;line-height:1.1}
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:.85rem}
 .bar .tr{height:12px;border-radius:6px;background:#EDE6D6;overflow:hidden}
 .bar .fl{display:block;height:100%;border-radius:6px;background:var(--green)}
-.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;font-weight:600}
 .bar small{color:var(--muted);font-weight:400}
 @media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 5.6em}.bar .tr{grid-column:1/-1;grid-row:2}}
 .days{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:8px}
 .days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
 .days i{display:block;width:100%;max-width:26px;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
-.days span{font-size:.62rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.days span{font-size:.62rem;color:var(--muted);font-variant-numeric:lining-nums tabular-nums}
 .days em{font-style:normal;font-size:.68rem;font-weight:600;color:var(--green)}
 .tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -101,6 +101,7 @@ h1,h2,h3{font-family:var(--display);color:var(--green);margin:0;line-height:1.1}
 .hist div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
 .empty{text-align:center;padding:30px 10px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:.88rem;z-index:20;max-width:90vw}
+*{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>

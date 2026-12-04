@@ -131,7 +131,7 @@ p{color:var(--brown)}
 .bar{display:grid;grid-template-columns:96px 1fr 18px;gap:10px;align-items:center;font-size:.8rem;color:var(--brown-soft)}
 .bar .tr{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .bar .fl{display:block;height:100%;border-radius:6px;transition:width 1s .4s cubic-bezier(.2,.7,.2,1)}
-.bar b{font-weight:500;color:var(--brown);font-variant-numeric:tabular-nums;text-align:right}
+.bar b{font-weight:500;color:var(--brown);font-variant-numeric:lining-nums tabular-nums;text-align:right}
 
 /* desafio */
 .cups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -154,7 +154,7 @@ p{color:var(--brown)}
 .prize::after{content:"";position:absolute;inset:6px;border:1px solid rgba(216,194,155,.35);border-radius:17px;pointer-events:none}
 .prize .k{font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft)}
 .prize .v{font-family:var(--display);font-weight:600;font-size:2.1rem;line-height:1.05}
-.prize .code{margin:8px auto 2px;padding:8px 16px;border:1px dashed var(--gold-soft);border-radius:10px;font-family:var(--body);font-weight:500;letter-spacing:.24em;font-variant-numeric:tabular-nums}
+.prize .code{margin:8px auto 2px;padding:8px 16px;border:1px dashed var(--gold-soft);border-radius:10px;font-family:var(--body);font-weight:500;letter-spacing:.24em;font-variant-numeric:lining-nums tabular-nums}
 .prize small{color:rgba(250,246,238,.75);font-size:.82rem}
 
 /* final */
@@ -190,14 +190,14 @@ footer.foot a{color:var(--brown-soft)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
 .kpi .k{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brown-soft)}
-.kpi .v{font-family:var(--display);font-weight:600;font-size:2rem;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .v{font-family:var(--display);font-weight:600;font-size:2rem;color:var(--green);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
 .plist{display:grid;gap:10px}
 .pitem{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;border-left:4px solid var(--line)}
 .pitem.win{border-left-color:var(--ok)}
 .pitem.lose{border-left-color:var(--bad)}
 .pitem .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .pitem .nm{font-weight:500;color:var(--green)}
-.pitem .dt{font-size:.74rem;color:var(--brown-soft);font-variant-numeric:tabular-nums}
+.pitem .dt{font-size:.74rem;color:var(--brown-soft);font-variant-numeric:lining-nums tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:.72rem;padding:4px 10px;border-radius:999px;background:var(--cream);color:var(--brown)}
 .chip.ok{background:rgba(47,107,74,.12);color:var(--ok)}
@@ -219,7 +219,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
 .qback{color:var(--gold-soft);font-size:1.05rem;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
 .qback[hidden]{visibility:hidden;display:grid}
 .qlabel{flex:1;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
-.qcount{font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--gold-soft)}
+.qcount{font-weight:600;font-size:.9rem;font-variant-numeric:lining-nums tabular-nums;color:var(--gold-soft)}
 .qhead .steps i{height:8px;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1px rgba(220,203,164,.6)}
 .qhead .steps i.on{background:var(--gold);box-shadow:none}
 .leaf{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin-bottom:-12px}
@@ -280,7 +280,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
 .adm-exit{color:var(--gold-soft);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .adm-title{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.1;color:var(--paper)}
 .adm-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.8rem;color:rgba(243,239,229,.8)}
-.adm-stats b{color:var(--gold-soft);font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.adm-stats b{color:var(--gold-soft);font-weight:600;font-size:.95rem;font-variant-numeric:lining-nums tabular-nums}
 .adm-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0}
 .adm-tabs button{flex:none;padding:10px 16px;border-radius:999px;border:1px solid rgba(118,80,57,.25);background:var(--paper);font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
 .adm-tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--paper)}
@@ -294,7 +294,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
 .pc.st-ok{border-top-color:var(--ok)}.pc.st-no{border-top-color:var(--bad)}
 .pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .pc-top h3{font-family:var(--display);font-weight:600;font-size:1.45rem;color:var(--green);line-height:1.1}
-.pc-date{font-size:.76rem;color:var(--brown-soft);font-variant-numeric:tabular-nums}
+.pc-date{font-size:.76rem;color:var(--brown-soft);font-variant-numeric:lining-nums tabular-nums}
 .tag{font-family:var(--body);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:var(--cream);color:var(--brown-soft);padding:2px 6px;border-radius:6px;vertical-align:middle}
 .pill{flex:none;font-size:.68rem;font-weight:600;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:var(--cream);color:var(--brown)}
 .pill.st-ok{background:rgba(47,107,74,.13);color:var(--ok)}.pill.st-no{background:rgba(154,74,76,.12);color:var(--bad)}
@@ -329,6 +329,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+*{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
