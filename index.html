@@ -787,7 +787,7 @@ function renderPrize(){
 function showLose(){
   const p=cur();
   $('#loseWheel').innerHTML=flavorWheel({top:p.perfil});
-  $('#loseText').textContent=`O café nº ${p.xicara} não era o ${PROFILES[p.perfil].nome.toLowerCase()} desta degustação. Sem problema: você continua concorrendo à Cesta Especial.`;
+  $('#loseText').textContent=`O café nº ${p.xicara} não era o café do perfil ${PROFILES[p.perfil].curto} desta degustação. Sem problema: você continua concorrendo à Cesta Especial.`;
   show('s-lose');
 }
 document.querySelectorAll('#s-lose [data-go-final]').forEach(b=>b.onclick=showFinal);
