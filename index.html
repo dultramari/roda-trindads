@@ -399,9 +399,9 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
   <section class="screen" id="s-des" aria-label="Desafio">
     <span class="eyebrow">O desafio · degustação no V60</span>
     <h2>Agora chegou a hora de colocar seu paladar à prova!</h2>
-    <p>Prove os seis cafés preparados no V60, identificados somente pelos números de 1 a 6.</p>
+    <p>Prove os cinco cafés preparados no V60, identificados somente pelos números de 1 a 5.</p>
     <div class="tip" id="desTip"></div>
-    <p style="font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--green);line-height:1.25">Qual dos seis cafés corresponde ao perfil que você descobriu?</p>
+    <p style="font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--green);line-height:1.25">Qual dos cinco cafés corresponde ao perfil que você descobriu?</p>
     <div class="cups" id="cups" role="radiogroup" aria-label="Escolha o café"></div>
     <p class="err" id="desErr"></p>
     <button class="btn" id="desConfirm" disabled>Confirmar resposta</button>
@@ -423,7 +423,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
     <div class="dial" id="loseWheel" style="width:min(56vw,210px)"></div>
     <h2 class="center">Não foi dessa vez</h2>
     <p class="center" id="loseText"></p>
-    <p class="center muted">Cada xícara treina o paladar. Converse com nossa equipe no balcão para conhecer os seis cafés da degustação.</p>
+    <p class="center muted">Cada xícara treina o paladar. Converse com nossa equipe no balcão para conhecer os cinco cafés da degustação.</p>
     <div class="spacer"></div>
     <button class="btn" data-go-final>Continuar <span class="arr">→</span></button>
   </section>
@@ -453,7 +453,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
   <div class="sheet">
     <span class="eyebrow">Inspiração</span>
     <h2 id="gTitle">A Roda de Sabores</h2>
-    <p class="muted">Observe os seis territórios de sabor. Aquele que desperta mais vontade provavelmente diz muito sobre o seu paladar.</p>
+    <p class="muted">Observe os cinco territórios de sabor. Aquele que desperta mais vontade provavelmente diz muito sobre o seu paladar.</p>
     <div class="dial" id="guideWheel" style="width:min(72vw,280px)"></div>
     <div class="legend" id="guideLegend"></div>
     <button class="btn" data-close>Voltar ao quiz</button>
@@ -494,16 +494,12 @@ if (!FIREBASE_CONFIG || String(FIREBASE_CONFIG.apiKey || '').startsWith('COLE'))
 </script>
 <script>
 /* ---------- conteúdo ---------- */
-const KEYS = ['A','B','C','D','E','F'];
+const KEYS = ['A','C','D','E','F'];
 const PROFILES = {
   A:{nome:'O Acolhedor', curto:'Acolhedor', cafe:'Café Joaquim', variedade:'Caturra', cor:'#B99A62', notas:['Chocolate','Avelã','Caramelo'],
      notasTxt:'Chocolate ao leite, avelã, rapadura e caramelo.',
      desc:'Para quem aprecia doçura, conforto e sabores clássicos.',
      dica:'Procure a xícara mais doce e confortável, com chocolate ao leite, avelã e caramelo.'},
-  B:{nome:'O Sensorial', curto:'Sensorial', cafe:"Al'Café", variedade:'Robusta Amazônico (Canephora)', cor:'#A65A43', notas:['Frutado','Mel','Licoroso'],
-     notasTxt:'Frutado, doce de leite, mel, floral, licoroso, vinhoso, cereja em calda, acidez brilhante e finalização longa.',
-     desc:'Para quem aprecia cafés frutados, complexos e expressivos.',
-     dica:'Procure a xícara mais expressiva, frutada e licorosa, com doce de leite, mel e final longo.'},
   C:{nome:'O Intenso', curto:'Intenso', cafe:'A Sentinela', variedade:'Canéfora especial (Conilon Vitória)', cor:'#5A3A2B', notas:['Cacau','Chocolate','Coco'],
      notasTxt:'Cacau, chocolate e coco queimado.',
      desc:'Para quem procura personalidade e sabores marcantes.',
@@ -525,12 +521,12 @@ const PROFILES = {
 const QUESTIONS = [
   {intro:true, t:"Como você conheceu a Trindad's Coffee?", o:['Moro ou trabalho aqui perto.','Passei em frente e fiquei curioso(a).','Conheci pelo Instagram ou pelas redes sociais.','Alguém me indicou.','Já conhecia e sou cliente.']},
   {intro:true, t:'O que você mais valoriza ao escolher uma cafeteria?', o:['Um café de qualidade e sabores especiais.','Um ambiente aconchegante para relaxar.','Um lugar para conversar e encontrar pessoas.','Um espaço para trabalhar ou estudar.','Novidades, experiências e bebidas diferentes.','Bons acompanhamentos para comer com meu café.']},
-  {t:'Qual família de sabores mais desperta sua curiosidade?', o:['Chocolate ao leite, caramelo, mel e castanhas.','Frutas vermelhas, amora, uva e ameixa.','Cacau, chocolate intenso e coco tostado.','Frutas tropicais, maracujá e frutas amarelas.','Sabores adocicados, florais e delicados.','Sabores marcantes, com presença e personalidade.'], map:['A','F','C','D','B','E']},
-  {t:'Como você prefere sentir o café na boca?', o:['Doçura agradável, lembrando sobremesa.','Frutado, com sabores que surpreendem.','Corpo marcante, com chocolate e cacau.','Uma bebida vibrante, com acidez e frescor.','Delicado, aromático e complexo.','Uma experiência intensa, com sabor persistente.'], map:['A','B','C','D','F','E']},
-  {t:'Se o seu café fosse uma sobremesa, qual escolheria?', o:['Brigadeiro ou chocolate ao leite.','Torta de frutas vermelhas.','Brownie de chocolate amargo com coco tostado.','Torta de maracujá ou ameixa amarela.','Doce de leite com mel.','Chocolate amargo, com sabor intenso e marcante.'], map:['A','F','C','D','B','E']},
-  {t:'Qual experiência você gostaria de descobrir hoje?', o:['Aconchego e familiaridade.','Doçura e elegância.','Intensidade e personalidade.','Surpresa e descoberta.','Aromas diferentes e uma experiência sofisticada.','Um sabor marcante, que permaneça na memória.'], map:['A','B','C','D','F','E']}
+  {t:'Qual família de sabores mais desperta sua curiosidade?', o:['Chocolate ao leite, caramelo, mel e castanhas.','Frutas vermelhas, amora, uva e ameixa.','Cacau, chocolate intenso e coco tostado.','Frutas tropicais, maracujá e frutas amarelas.','Sabores marcantes, com presença e personalidade.'], map:['A','F','C','D','E']},
+  {t:'Como você prefere sentir o café na boca?', o:['Doçura agradável, lembrando sobremesa.','Corpo marcante, com chocolate e cacau.','Uma bebida vibrante, com acidez e frescor.','Delicado, aromático e complexo.','Uma experiência intensa, com sabor persistente.'], map:['A','C','D','F','E']},
+  {t:'Se o seu café fosse uma sobremesa, qual escolheria?', o:['Brigadeiro ou chocolate ao leite.','Torta de frutas vermelhas.','Brownie de chocolate amargo com coco tostado.','Torta de maracujá ou ameixa amarela.','Chocolate amargo, com sabor intenso e marcante.'], map:['A','F','C','D','E']},
+  {t:'Qual experiência você gostaria de descobrir hoje?', o:['Aconchego e familiaridade.','Intensidade e personalidade.','Surpresa e descoberta.','Aromas diferentes e uma experiência sofisticada.','Um sabor marcante, que permaneça na memória.'], map:['A','C','D','F','E']}
 ];
-const NQ = QUESTIONS.length, CUPS = ['1','2','3','4','5','6'];
+const NQ = QUESTIONS.length, CUPS = ['1','2','3','4','5'];
 const PRIZES = ['Espresso','Croissant tradicional','10% OFF','20% OFF','Surpresa especial'];
 const PRIZE_SHORT = ['Espresso','Croissant','10% OFF','20% OFF','Surpresa'];
 
@@ -540,7 +536,7 @@ let DB = null;
 function loadDB(){
   let d = null;
   try{ d = JSON.parse(localStorage.getItem(STORE)); }catch(e){}
-  DB = d || {participantes:[], gabarito:{'1':'C','2':'F','3':'A','4':'E','5':'B','6':'D'}, sorteios:[], pin:'1234', cur:null};
+  DB = d || {participantes:[], gabarito:{'1':'C','2':'F','3':'A','4':'E','5':'D'}, sorteios:[], pin:'1234', cur:null};
   DB.sorteios = DB.sorteios || [];
 }
 function saveDB(){ try{ localStorage.setItem(STORE, JSON.stringify(DB)); }catch(e){} }
@@ -613,7 +609,7 @@ function show(id){
 
 /* ---------- regra de pontuação e desempate ----------
    As perguntas 1 e 2 conhecem o cliente e não pontuam.
-   Nas perguntas 3 a 6, cada alternativa soma 1 ponto a um dos seis perfis.
+   Nas perguntas 3 a 6, cada alternativa soma 1 ponto a um dos cinco perfis.
    Empate: vale o perfil da Pergunta 6 (experiência); se ela não estiver no empate,
    Pergunta 4, depois 5, depois 3. Sempre resolve, sem sorteio. */
 function keysOf(ans){ return QUESTIONS.map((q,i)=>q.map ? q.map[ans[i]] : null); }
@@ -709,7 +705,7 @@ function showResult(){
   const box=$('#resWheel'); box.innerHTML = `<span class="pointer"></span>` + flavorWheel({top:p.perfil});
   const svg=box.querySelector('svg');
   svg.style.transform='rotate(-610deg)';
-  $('#resTag').textContent='Perfil '+(KEYS.indexOf(p.perfil)+1)+' de 6';
+  $('#resTag').textContent='Perfil '+(KEYS.indexOf(p.perfil)+1)+' de '+KEYS.length;
   $('#resName').textContent=P.nome;
   $('#resDesc').textContent=P.desc;
   $('#resCoffee').innerHTML=`${esc(P.cafe)}<small style="display:block;font-family:var(--body);font-size:.5em;line-height:1.45;font-weight:400;opacity:.85;margin-top:6px">${esc(P.variedade)} · ${esc(P.notasTxt)}</small>`;

@@ -134,10 +134,9 @@ h1,h2,h3{font-family:var(--display);color:var(--green);margin:0;line-height:1.1}
 <script type="module">
 {
 /* ===== Dados da Roda (iguais aos do quiz) ===== */
-const KEYS = ['A','B','C','D','E','F'];
+const KEYS = ['A','C','D','E','F'];
 const PROFILES = {
   A:{nome:'O Acolhedor', curto:'Acolhedor', cafe:'Café Joaquim', cor:'#B99A62'},
-  B:{nome:'O Sensorial', curto:'Sensorial', cafe:"Al'Café", cor:'#A65A43'},
   C:{nome:'O Intenso', curto:'Intenso', cafe:'A Sentinela', cor:'#5A3A2B'},
   D:{nome:'O Inventivo', curto:'Inventivo', cafe:'O Hierofante', cor:'#C98F2E'},
   E:{nome:'O Essencial', curto:'Essencial', cafe:'Café Tradicional', cor:'#263F35'},
@@ -146,13 +145,13 @@ const PROFILES = {
 const QUESTIONS = [
   {t:"Como conheceu a Trindad's", o:['Mora ou trabalha perto','Passou em frente','Instagram e redes sociais','Indicação de alguém','Já era cliente']},
   {t:'O que mais valoriza', o:['Café de qualidade','Ambiente aconchegante','Conversar e encontrar pessoas','Trabalhar ou estudar','Novidades e experiências','Bons acompanhamentos']},
-  {t:'Família de sabores', o:['Chocolate ao leite, caramelo, mel','Frutas vermelhas, amora, uva','Cacau, chocolate intenso, coco','Frutas tropicais, maracujá','Adocicados, florais, delicados','Marcantes, com personalidade'], map:['A','F','C','D','B','E']},
-  {t:'Café na boca', o:['Doçura de sobremesa','Frutado, que surpreende','Corpo marcante, cacau','Vibrante, acidez e frescor','Delicado, aromático, complexo','Intenso, sabor persistente'], map:['A','B','C','D','F','E']},
-  {t:'Sobremesa', o:['Brigadeiro','Torta de frutas vermelhas','Brownie com coco tostado','Torta de maracujá','Doce de leite com mel','Chocolate amargo'], map:['A','F','C','D','B','E']},
-  {t:'Experiência', o:['Aconchego e familiaridade','Doçura e elegância','Intensidade e personalidade','Surpresa e descoberta','Aromas e sofisticação','Sabor marcante, na memória'], map:['A','B','C','D','F','E']}
+  {t:'Família de sabores', o:['Chocolate ao leite, caramelo, mel','Frutas vermelhas, amora, uva','Cacau, chocolate intenso, coco','Frutas tropicais, maracujá','Marcantes, com personalidade'], map:['A','F','C','D','E']},
+  {t:'Café na boca', o:['Doçura de sobremesa','Corpo marcante, cacau','Vibrante, acidez e frescor','Delicado, aromático, complexo','Intenso, sabor persistente'], map:['A','C','D','F','E']},
+  {t:'Sobremesa', o:['Brigadeiro','Torta de frutas vermelhas','Brownie com coco tostado','Torta de maracujá','Chocolate amargo'], map:['A','F','C','D','E']},
+  {t:'Experiência', o:['Aconchego e familiaridade','Intensidade e personalidade','Surpresa e descoberta','Aromas e sofisticação','Sabor marcante, na memória'], map:['A','C','D','F','E']}
 ];
 const PRIZES = ['Espresso','Croissant tradicional','10% OFF','20% OFF','Surpresa especial'];
-const CUPS = ['1','2','3','4','5','6'];
+const CUPS = ['1','2','3','4','5'];
 
 /* ===== Utilidades ===== */
 const $ = s => document.querySelector(s);
@@ -204,13 +203,13 @@ async function boot(){
 function startDemo(){
   $('#demoNote').hidden = false; $('#liveTxt').textContent = 'Dados de exemplo';
   const nomes = ['Mariana Costa','Rafael Lima','Juliana Alves','Pedro Santos','Camila Rocha','Lucas Pereira','Beatriz Nunes','Gabriel Souza','Larissa Melo','Thiago Ramos','Fernanda Dias','Bruno Carvalho','Aline Martins','Diego Freitas'];
-  const now = Date.now(); GAB = {'1':'C','2':'F','3':'A','4':'E','5':'B','6':'D'};
+  const now = Date.now(); GAB = {'1':'C','2':'F','3':'A','4':'E','5':'D'};
   LIST = nomes.map((n, i) => {
-    const r = [rnd(5), rnd(6), rnd(6), rnd(6), rnd(6), rnd(6)];
+    const r = [rnd(5), rnd(6), rnd(5), rnd(5), rnd(5), rnd(5)];
     const ks = QUESTIONS.map((qq, j) => qq.map ? qq.map[r[j]] : null), pts = {}; KEYS.forEach(k => pts[k] = 0); ks.forEach(k => k && pts[k]++);
     const max = Math.max(...Object.values(pts)), tied = KEYS.filter(k => pts[k] === max);
     const perfil = tied.length > 1 ? [5,3,4,2].map(j => ks[j]).find(k => tied.includes(k)) : tied[0];
-    const fez = i % 4 !== 3, xic = fez ? CUPS[rnd(6)] : null, ac = fez ? (i % 3 === 0 ? true : GAB[xic] === perfil) : null;
+    const fez = i % 4 !== 3, xic = fez ? CUPS[rnd(5)] : null, ac = fez ? (i % 3 === 0 ? true : GAB[xic] === perfil) : null;
     const pr = ac ? PRIZES[rnd(5)] : null;
     return { id: '119' + String(80000000 + i * 731).slice(0, 8), nome: n, fone: '119' + String(80000000 + i * 731).slice(0, 8), criadoEmMs: now - (i * 9 + rnd(8)) * 3600e3, respostas: r,
       origem: QUESTIONS[0].o[r[0]], valoriza: QUESTIONS[1].o[r[1]], pontos: pts, perfil, desempate: tied.length > 1, xicara: xic, acertou: ac, premio: pr, voucher: pr ? 'TRD-' + (1000 + i * 37) : null, resgatado: pr && i % 2 ? now - i * 3600e3 : null };
