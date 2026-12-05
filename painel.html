@@ -150,7 +150,7 @@ const QUESTIONS = [
   {t:'Sobremesa', o:['Brigadeiro','Torta de frutas vermelhas','Brownie com coco tostado','Torta de maracujá','Chocolate amargo'], map:['A','F','C','D','E']},
   {t:'Experiência', o:['Aconchego e familiaridade','Intensidade e personalidade','Surpresa e descoberta','Aromas e sofisticação','Sabor marcante, na memória'], map:['A','C','D','F','E']}
 ];
-const PRIZES = ['Espresso','Croissant tradicional','10% OFF','20% OFF','Surpresa especial'];
+const PRIZES = ['Giro na roleta'];
 const CUPS = ['1','2','3','4','5'];
 
 /* ===== Utilidades ===== */
@@ -210,7 +210,7 @@ function startDemo(){
     const max = Math.max(...Object.values(pts)), tied = KEYS.filter(k => pts[k] === max);
     const perfil = tied.length > 1 ? [5,3,4,2].map(j => ks[j]).find(k => tied.includes(k)) : tied[0];
     const fez = i % 4 !== 3, xic = fez ? CUPS[rnd(5)] : null, ac = fez ? (i % 3 === 0 ? true : GAB[xic] === perfil) : null;
-    const pr = ac ? PRIZES[rnd(5)] : null;
+    const pr = ac ? PRIZES[0] : null;
     return { id: '119' + String(80000000 + i * 731).slice(0, 8), nome: n, fone: '119' + String(80000000 + i * 731).slice(0, 8), criadoEmMs: now - (i * 9 + rnd(8)) * 3600e3, respostas: r,
       origem: QUESTIONS[0].o[r[0]], valoriza: QUESTIONS[1].o[r[1]], pontos: pts, perfil, desempate: tied.length > 1, xicara: xic, acertou: ac, premio: pr, voucher: pr ? 'TRD-' + (1000 + i * 37) : null, resgatado: pr && i % 2 ? now - i * 3600e3 : null };
   });
@@ -235,7 +235,7 @@ $('#logout').addEventListener('click', () => api.logout());
 
 /* ===== Telas ===== */
 function status(p){
-  if (p.premio && !p.resgatado) return ['Prêmio a resgatar', 'st-prize'];
+  if (p.premio && !p.resgatado) return ['Roleta a girar', 'st-prize'];
   if (p.acertou === true) return ['Acertou o café', 'st-ok'];
   if (p.acertou === false) return ['Não acertou', 'st-no'];
   return ['Só fez o quiz', 'st-wait'];
@@ -248,7 +248,7 @@ function render(){
   const all = LIST, done = all.filter(p => p.perfil), des = done.filter(p => p.xicara), ac = des.filter(p => p.acertou);
   const hoje = all.filter(p => dayKey(ts(p)) === dayKey(Date.now())).length;
   const aRes = all.filter(p => p.premio && !p.resgatado).length;
-  $('#kpis').innerHTML = [[all.length, 'participantes'], [hoje, 'hoje'], [(des.length ? Math.round(ac.length / des.length * 100) : 0) + '%', 'acertaram o café'], [aRes, 'prêmios a resgatar']]
+  $('#kpis').innerHTML = [[all.length, 'participantes'], [hoje, 'hoje'], [(des.length ? Math.round(ac.length / des.length * 100) : 0) + '%', 'acertaram o café'], [aRes, 'roletas a girar']]
     .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   const tabs = [['geral', 'Visão geral'], ['lista', `Participantes (${all.length})`], ['gabarito', 'Degustação'], ['sorteio', 'Sorteio']];
   $('#tabs').innerHTML = tabs.map(([k, l]) => `<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('');
@@ -274,7 +274,7 @@ function render(){
     if (filt === 'acertou') list = list.filter(p => p.acertou === true);
     if (filt === 'quiz') list = list.filter(p => !p.xicara);
     if (KEYS.includes(filt)) list = list.filter(p => p.perfil === filt);
-    const chips = [['todos', 'Todos'], ['premio', 'Prêmio a resgatar'], ['acertou', 'Acertaram'], ['quiz', 'Só o quiz'], ...KEYS.map(k => [k, PROFILES[k].curto])];
+    const chips = [['todos', 'Todos'], ['premio', 'Roleta a girar'], ['acertou', 'Acertaram'], ['quiz', 'Só o quiz'], ...KEYS.map(k => [k, PROFILES[k].curto])];
     h = `<div class="tools"><label class="field" for="q">Buscar por nome ou WhatsApp<input id="q" value="${esc(q)}" placeholder="Ex.: Mariana ou 98765"></label>
       <div class="chips">${chips.map(([k, l]) => `<button type="button" data-filt="${k}" aria-pressed="${filt === k}">${l}</button>`).join('')}</div></div>
       ${list.length ? list.map(card).join('') : `<div class="card empty">Ninguém encontrado com esse filtro.</div>`}
@@ -307,7 +307,7 @@ function card(p){
         <div><dt>Pontos</dt><dd>${p.pontos ? KEYS.filter(k => p.pontos[k]).map(k => `${PROFILES[k].curto} ${p.pontos[k]}`).join(' · ') : '—'}</dd></div>
       </dl>
       <ol class="ans">${(p.respostas || []).map((o, i) => `<li><b>P${i + 1}</b><span><span class="muted">${QUESTIONS[i].t}:</span> ${esc(QUESTIONS[i].o[o] || '')}</span></li>`).join('')}</ol>
-      ${p.premio ? `<div class="prize"><span>Prêmio: <b>${esc(p.premio)}</b><br>Código <code>${esc(p.voucher)}</code>${p.resgatado ? `<br><small>Resgatado em ${fmtDate(p.resgatado)}</small>` : ''}</span><button class="mini" type="button" data-redeem="${p.id}">${p.resgatado ? 'Desfazer' : 'Marcar resgatado'}</button></div>` : ''}
+      ${p.premio ? `<div class="prize"><span>Roleta no balcão<br>Código <code>${esc(p.voucher)}</code>${p.resgatado ? `<br><small>Girou em ${fmtDate(p.resgatado)}</small>` : ''}</span><button class="mini" type="button" data-redeem="${p.id}">${p.resgatado ? 'Desfazer' : 'Marcar que girou'}</button></div>` : ''}
       <button class="del" type="button" data-del="${p.id}">Excluir participação</button>
     </div>` : ''}</article>`;
 }
@@ -323,7 +323,7 @@ function bind(){
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { open = open === b.dataset.open ? null : b.dataset.open; render(); });
   const qi = $('#q'); if (qi) qi.oninput = () => { q = qi.value; const pos = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
   document.querySelectorAll('[data-redeem]').forEach(b => b.onclick = async () => { const p = LIST.find(x => x.id === b.dataset.redeem);
-    try { await api.update(p.id, { resgatado: p.resgatado ? null : Date.now() }); toast(p.resgatado ? 'Resgate desfeito' : 'Prêmio marcado como resgatado'); } catch(e){ toast('Não foi possível salvar. Tente de novo.'); } });
+    try { await api.update(p.id, { resgatado: p.resgatado ? null : Date.now() }); toast(p.resgatado ? 'Desfeito' : 'Roleta marcada como girada'); } catch(e){ toast('Não foi possível salvar. Tente de novo.'); } });
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
     if (b.dataset.sure){ try { await api.remove(b.dataset.del); open = null; toast('Participação excluída'); } catch(e){ toast('Não foi possível excluir.'); } }
     else { b.dataset.sure = 1; b.textContent = 'Toque de novo para confirmar a exclusão'; } });

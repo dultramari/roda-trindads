@@ -412,8 +412,7 @@ textarea.csv{width:100%;min-height:140px;border-radius:12px;border:1px solid var
   <section class="screen" id="s-win" aria-label="Você acertou">
     <div class="sparkle">✦ ✦ ✦</div>
     <p class="big-win">Parabéns!<br>Você descobriu o café!</p>
-    <p class="center">Agora chegou a hora de girar nossa roleta de prêmios!</p>
-    <div class="roulette" id="roulette"><span class="pointer"></span></div>
+    <p class="center">Agora é a hora de girar a nossa roleta de prêmios. Ela fica no balcão: mostre esta tela para a nossa equipe.</p>
     <div id="prizeBox" style="display:flex;flex-direction:column;gap:14px"></div>
   </section>
 
@@ -527,7 +526,7 @@ const QUESTIONS = [
   {t:'Qual experiência você gostaria de descobrir hoje?', o:['Aconchego e familiaridade.','Intensidade e personalidade.','Surpresa e descoberta.','Aromas diferentes e uma experiência sofisticada.','Um sabor marcante, que permaneça na memória.'], map:['A','C','D','F','E']}
 ];
 const NQ = QUESTIONS.length, CUPS = ['1','2','3','4','5'];
-const PRIZES = ['Espresso','Croissant tradicional','10% OFF','20% OFF','Surpresa especial'];
+const PRIZES = ['Giro na roleta'];
 const PRIZE_SHORT = ['Espresso','Croissant','10% OFF','20% OFF','Surpresa'];
 
 /* ---------- armazenamento (protótipo: neste aparelho) ---------- */
@@ -747,36 +746,15 @@ $('#desConfirm').onclick=()=>{
   });
 };
 
-/* ---------- roleta (somente após acerto) ---------- */
-let spinK=0;
+/* ---------- acertou: a roleta é física, no balcão ---------- */
 function showWin(){
   const p=cur();
-  const box=$('#roulette');
-  if(p.premio!=null){
-    spinK=PRIZES.indexOf(p.premio);
-    box.innerHTML=`<span class="pointer"></span>`+prizeWheel(spinK);
-    renderPrize(); show('s-win'); return;
-  }
-  spinK=rnd(5);
-  box.innerHTML=`<span class="pointer"></span>`+prizeWheel(spinK);
-  box.querySelector('svg').style.transform=`rotate(${40+rnd(280)}deg)`;
-  $('#prizeBox').innerHTML=`<button class="btn gold" id="spinBtn">Girar a roleta</button><p class="muted center">Uma rodada por participante. Prêmios válidos para a próxima visita.</p>`;
-  $('#spinBtn').onclick=spin;
-  show('s-win');
-}
-function spin(){
-  const p=cur(); if(p.premio!=null) return;
-  update({premio:PRIZES[spinK], voucher:voucher(), etapa:'fim'});
-  const btn=$('#spinBtn'); btn.disabled=true; btn.textContent='Girando…';
-  const svg=$('#roulette svg');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  svg.style.transition = reduce ? 'none' : 'transform 5.4s cubic-bezier(.1,.7,.12,1)';
-  svg.style.transform='rotate(2160deg)';
-  setTimeout(renderPrize, reduce?50:5600);
+  if(p.premio==null) update({premio:PRIZES[0], voucher:voucher(), etapa:'fim'});
+  renderPrize(); show('s-win');
 }
 function renderPrize(){
   const p=cur();
-  $('#prizeBox').innerHTML=`<div class="prize"><span class="k">Seu prêmio</span><span class="v">${esc(p.premio)}</span><span class="code">${esc(p.voucher)}</span><small>Válido para sua próxima visita à Trindad's Coffee.<br>Apresente este código no balcão.</small></div><button class="btn" data-go-final>Continuar <span class="arr">→</span></button>`;
+  $('#prizeBox').innerHTML=`<div class="prize"><span class="k">Seu passe para a roleta</span><span class="v">${esc(p.nome.split(' ')[0])}</span><span class="code">${esc(p.voucher)}</span><small>Mostre este código no balcão e gire a roleta da Trindad's.<br>Uma rodada por participante.</small></div><button class="btn" data-go-final>Continuar <span class="arr">→</span></button>`;
   $('#prizeBox [data-go-final]').onclick=showFinal;
 }
 
@@ -793,7 +771,7 @@ document.querySelectorAll('#s-lose [data-go-final]').forEach(b=>b.onclick=showFi
 function showFinal(){
   const p=cur(); update({etapa:'fim'});
   const rows=[['Participante',esc(p.nome.split(' ')[0])],['Seu perfil',PROFILES[p.perfil].nome],['Café do perfil',PROFILES[p.perfil].cafe],['Desafio', p.acertou?'Acertou':'Não acertou']];
-  if(p.premio) rows.push(['Prêmio', `${esc(p.premio)} · ${esc(p.voucher)}`]);
+  if(p.premio) rows.push(['Roleta no balcão', esc(p.voucher)]);
   $('#fimSummary').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
   show('s-fim');
 }
@@ -811,7 +789,7 @@ function resume(){
     case 'quiz': startQuiz(); break;
     case 'perfil': showResult(); break;
     case 'desafio': showChallenge(); break;
-    case 'roleta': showWin(); break;
+    case 'roleta': showWin(); break; /* compatível com participações antigas */
     case 'fim': p.acertou && p.premio==null ? showWin() : showFinal(); break;
     default: show('s-home');
   }
