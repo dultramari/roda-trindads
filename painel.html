@@ -91,6 +91,7 @@ h1,h2,h3{font-family:var(--display);color:var(--green);margin:0;line-height:1.1}
 .prize{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F6ECD6;border-radius:12px;padding:10px 12px;font-size:.85rem}
 .prize code{font-weight:700;letter-spacing:.05em}
 .mini{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 12px;font-size:.8rem;font-weight:600}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.sr>span:first-child{min-width:0}.sr b{display:block;overflow-wrap:anywhere}.sr small{color:var(--muted);font-size:.75rem}.sr.off b{text-decoration:line-through;opacity:.6}.sra{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
 .del{background:none;border:0;color:var(--bad);font-size:.8rem;padding:6px 0;align-self:flex-start}
 .gab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 @media(max-width:480px){.gab{grid-template-columns:1fr}}
@@ -286,9 +287,15 @@ function render(){
       <p class="err" id="gErr"></p><button class="btn" type="button" id="gSave">Salvar gabarito</button></div>`;
   }
   if (tab === 'sorteio'){
-    h = `<div class="card"><h3>Cesta Especial</h3><p class="sub">1 pacote de café Trindad's e 1 caneca tradicional personalizada. Concorrem todos que concluíram o quiz: <b style="color:var(--green)">${done.length} participante(s)</b>.</p>
+    const conc = done.filter(p => !p.foraSorteio), fora = done.filter(p => p.foraSorteio);
+    const linha = p => `<div class="sr ${p.foraSorteio ? 'off' : ''}"><span><b>${esc(p.nome)}</b><small>${fmtPhone(p.fone)} · ${fmtDate(ts(p))}</small></span>
+      <span class="sra"><button type="button" class="mini" data-fora="${p.id}">${p.foraSorteio ? 'Voltar ao sorteio' : 'Tirar do sorteio'}</button><button type="button" class="del" data-del="${p.id}">Excluir</button></span></div>`;
+    h = `<div class="card"><h3>Cesta Especial</h3><p class="sub">1 pacote de café Trindad's e 1 caneca tradicional personalizada. Concorrem todos que concluíram o quiz, menos os que você tirou: <b style="color:var(--green)">${conc.length} participante(s)</b>.</p>
       <div id="drawBox">${lastWinner ? `<div class="winner"><small>Ganhador(a)</small><b>${esc(lastWinner.nome)}</b><a href="https://wa.me/55${lastWinner.fone}" target="_blank" rel="noopener" style="color:var(--paper)">${fmtPhone(lastWinner.fone)}</a></div>` : ''}</div>
-      <button class="btn gold" type="button" id="draw" ${done.length ? '' : 'disabled'}>Sortear a cesta</button></div>
+      <button class="btn gold" type="button" id="draw" ${conc.length ? '' : 'disabled'}>Sortear a cesta</button></div>
+      <div class="card"><h3>Quem concorre</h3><p class="sub">Antes de sortear, tire os testes e quem não deve participar. <b>Tirar do sorteio</b> mantém a pessoa no histórico; <b>Excluir</b> apaga a participação de vez (toque duas vezes para confirmar).</p>
+      ${conc.length ? conc.map(linha).join('') : '<p class="muted">Ninguém concorrendo no momento.</p>'}
+      ${fora.length ? `<h3 style="margin-top:18px">Fora do sorteio (${fora.length})</h3>${fora.map(linha).join('')}` : ''}</div>
       ${SORTEIOS.length ? `<div class="card"><h3>Histórico</h3><div class="hist">${SORTEIOS.map(s => `<div><span>${fmtDate(s.em)}</span><b>${esc(s.nome)}</b></div>`).join('')}</div></div>` : ''}`;
   }
   $('#body').innerHTML = h;
@@ -330,7 +337,9 @@ function bind(){
   const gs = $('#gSave'); if (gs) gs.onclick = async () => { const g = {}; CUPS.forEach(n => g[n] = $('#g' + n).value);
     if (new Set(Object.values(g)).size < CUPS.length){ $('#gErr').textContent = 'Cada café precisa estar em uma única xícara.'; return; }
     $('#gErr').textContent = ''; try { await api.saveGab(g); GAB = g; toast('Gabarito salvo'); } catch(e){ $('#gErr').textContent = 'Não foi possível salvar. Confira a internet.'; } };
-  const dr = $('#draw'); if (dr) dr.onclick = () => { const el = LIST.filter(p => p.perfil); if (!el.length) return; dr.disabled = true; let n = 0;
+  document.querySelectorAll('[data-fora]').forEach(b => b.onclick = async () => { const x = LIST.find(p => p.id === b.dataset.fora);
+    try { await api.update(x.id, { foraSorteio: !x.foraSorteio }); toast(x.foraSorteio ? 'Fora do sorteio' : 'De volta ao sorteio'); } catch(e){ toast('Não foi possível salvar. Tente de novo.'); } });
+  const dr = $('#draw'); if (dr) dr.onclick = () => { const el = LIST.filter(p => p.perfil && !p.foraSorteio); if (!el.length) return; dr.disabled = true; let n = 0;
     const it = setInterval(() => { const x = el[rnd(el.length)]; $('#drawBox').innerHTML = `<div class="winner"><small>Sorteando…</small><b>${esc(x.nome)}</b></div>`;
       if (++n > 18){ clearInterval(it); const w = el[rnd(el.length)]; lastWinner = w; api.addSorteio({ em: Date.now(), id: w.id, nome: w.nome }).catch(() => {}); SORTEIOS = [{ em: Date.now(), nome: w.nome }, ...SORTEIOS.filter(s => s.em < Date.now() - 1000)]; render(); } }, 90); };
   const cv = $('#csv'); if (cv) cv.onclick = () => { const blob = new Blob(['﻿' + csvText()], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'roda-de-sabores.csv'; document.body.appendChild(a); a.click(); a.remove(); };
