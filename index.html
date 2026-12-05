@@ -134,7 +134,7 @@ p{color:var(--brown)}
 .bar b{font-weight:500;color:var(--brown);font-variant-numeric:lining-nums tabular-nums;text-align:right}
 
 /* desafio */
-.cups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cups{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cups .cup:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 .cup{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px 14px;border-radius:20px;background:var(--paper);border:1px solid var(--line);transition:all .2s}
 .cup svg{width:58px;height:58px;color:var(--brown-soft);transition:color .2s}
 .cup .n{font-family:var(--display);font-weight:600;font-size:2.4rem;line-height:1;color:var(--green)}
